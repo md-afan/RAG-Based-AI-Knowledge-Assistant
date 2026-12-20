@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <title>Knowledge Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../static/style.css">
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Chat and document navigation">
+      <div class="sidebar-top">
+        <a class="brand" href="#" aria-label="Knowledge Assistant home">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span>Knowledge Assistant</span>
+        </a>
+        <button class="icon-button sidebar-close" id="sidebarClose" type="button" aria-label="Close navigation">×</button>
+      </div>
+
+      <button class="new-chat-button" id="newChat" type="button">
+        <span aria-hidden="true">＋</span> New chat
+        <span class="shortcut">⌘ K</span>
+      </button>
+
+      <div class="sidebar-section history-section">
+        <div class="sidebar-heading">Recent</div>
+        <nav class="chat-history" id="chatHistory" aria-label="Chat history">
+          <p class="sidebar-empty">Your conversations will appear here.</p>
+        </nav>
+      </div>
+
+      <div class="sidebar-section document-section">
+        <div class="section-heading-row">
+          <div class="sidebar-heading">Knowledge base</div>
+          <button class="icon-button small-icon" id="refreshBtn" type="button" title="Refresh documents" aria-label="Refresh documents">↻</button>
+        </div>
+        <button class="add-document-button" id="uploadPicker" type="button">
+          <span class="add-icon" aria-hidden="true">＋</span>
+          <span>Add documents</span>
+        </button>
+        <input id="file" type="file" accept=".pdf,.txt" hidden>
+        <div class="pending-upload" id="pendingUpload" hidden>
+          <span class="pending-file" id="pendingFilename"></span>
+          <button class="upload-confirm" id="uploadBtn" type="button">Upload</button>
+        </div>
+        <p id="uploadMsg" class="upload-message" role="status" aria-live="polite"></p>
+        <div id="documents" class="documents">
+          <p class="sidebar-empty">Loading documents…</p>
+        </div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="connection-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="status">Checking API…</span>
+        </div>
+        <button class="settings-button" id="settingsBtn" type="button" aria-expanded="false" aria-controls="settingsPanel">
+          <span class="settings-avatar" aria-hidden="true">K</span>
+          <span class="settings-label">Preferences</span>
+          <span class="settings-chevron" aria-hidden="true">⌄</span>
+        </button>
+        <div class="settings-panel" id="settingsPanel" hidden>
+          <div class="settings-title">Appearance</div>
+          <div class="theme-switch-row">
+            <span>Theme</span>
+            <div class="theme-options" role="group" aria-label="Color theme">
+              <button class="theme-option" data-theme-choice="light" type="button" aria-label="Light theme">☼</button>
+              <button class="theme-option" data-theme-choice="dark" type="button" aria-label="Dark theme">☾</button>
+            </div>
+          </div>
+          <p class="settings-note">Your preference is saved on this device.</p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+    <main class="main-panel">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menuButton" type="button" aria-label="Open navigation">☰</button>
+        <div class="chat-title">
+          <h1>Knowledge Assistant</h1>
+          <p id="scopeLabel">Ask anything about your documents</p>
+        </div>
+        <div class="topbar-badge"><span aria-hidden="true">✦</span> RAG assistant</div>
+      </header>
+
+      <section class="conversation" id="conversation" aria-live="polite" aria-label="Conversation"></section>
+      <template id="welcomeTemplate">
+        <div class="welcome" id="welcome">
+          <div class="welcome-icon" aria-hidden="true">✳</div>
+          <p class="eyebrow">YOUR KNOWLEDGE, CONVERSATIONAL</p>
+          <h2>What would you like to know?</h2>
+          <p class="welcome-copy">Ask a question about your uploaded documents and get a clear answer with sources.</p>
+          <div class="suggestion-grid">
+            <button class="suggestion" type="button" data-prompt="Summarize the key ideas in my documents">Summarize the key ideas <span>↗</span></button>
+            <button class="suggestion" type="button" data-prompt="What are the most important topics in my documents?">Find important topics <span>↗</span></button>
+            <button class="suggestion" type="button" data-prompt="Explain a concept from my documents in simple terms">Explain a concept simply <span>↗</span></button>
+            <button class="suggestion" type="button" data-prompt="What should I know before getting started?">Help me get started <span>↗</span></button>
+          </div>
+        </div>
+      </template>
+
+      <div class="composer-wrap">
+        <form id="askForm" class="composer">
+          <textarea id="question" placeholder="Message Knowledge Assistant…" rows="1" required aria-label="Your message"></textarea>
+          <div class="composer-actions">
+            <button class="attach-button" id="attachButton" type="button" aria-label="Upload a document" title="Add a document">＋</button>
+            <span class="composer-hint">Answers are grounded in your knowledge base</span>
+            <button class="send-button" id="sendButton" type="submit" aria-label="Send message" title="Send message">↑</button>
+          </div>
+        </form>
+        <p class="disclaimer">AI can make mistakes. Check the cited sources for important information.</p>
+      </div>
+    </main>
+  </div>
+  <script src="../static/app.js"></script>
+</body>
+
+</html>
